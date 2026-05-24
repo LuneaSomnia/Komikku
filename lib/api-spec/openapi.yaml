@@ -3,13 +3,21 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: API specification for Komikku - comics and websites manager
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: comics
+    description: Comic management
+  - name: genres
+    description: Genre tag management
+  - name: websites
+    description: Website management
+  - name: stats
+    description: Summary statistics
 paths:
   /healthz:
     get:
@@ -24,6 +32,294 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /comics:
+    get:
+      operationId: listComics
+      tags: [comics]
+      summary: List all comics
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+          description: Search by name
+        - name: sortBy
+          in: query
+          schema:
+            type: string
+            enum: [alphabetical, genre, readStatus, completedStatus, recentlyAdded]
+          description: Sort field
+        - name: genreIds
+          in: query
+          schema:
+            type: string
+          description: Comma-separated genre IDs to filter by
+        - name: readStatus
+          in: query
+          schema:
+            type: string
+            enum: [read, unread]
+          description: Filter by read status
+        - name: completedStatus
+          in: query
+          schema:
+            type: string
+            enum: [completed, ongoing]
+          description: Filter by completed status
+      responses:
+        "200":
+          description: List of comics
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Comic"
+    post:
+      operationId: createComic
+      tags: [comics]
+      summary: Create a comic
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ComicInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Comic"
+        "400":
+          description: Validation error
+
+  /comics/{id}:
+    get:
+      operationId: getComic
+      tags: [comics]
+      summary: Get a comic by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Comic detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Comic"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateComic
+      tags: [comics]
+      summary: Update a comic
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ComicUpdate"
+      responses:
+        "200":
+          description: Updated comic
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Comic"
+        "404":
+          description: Not found
+    delete:
+      operationId: deleteComic
+      tags: [comics]
+      summary: Delete a comic
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+
+  /genres:
+    get:
+      operationId: listGenres
+      tags: [genres]
+      summary: List all genre tags
+      responses:
+        "200":
+          description: List of genres
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Genre"
+    post:
+      operationId: createGenre
+      tags: [genres]
+      summary: Create a genre tag
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenreInput"
+      responses:
+        "201":
+          description: Created genre
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Genre"
+        "400":
+          description: Validation error
+
+  /genres/{id}:
+    patch:
+      operationId: updateGenre
+      tags: [genres]
+      summary: Update a genre tag
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenreUpdate"
+      responses:
+        "200":
+          description: Updated genre
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Genre"
+        "404":
+          description: Not found
+    delete:
+      operationId: deleteGenre
+      tags: [genres]
+      summary: Delete a genre tag (removes from all comics)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted, returns count of affected comics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteGenreResult"
+        "404":
+          description: Not found
+
+  /genres/{id}/usage:
+    get:
+      operationId: getGenreUsage
+      tags: [genres]
+      summary: Get count of comics using this genre
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Usage info
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenreUsage"
+
+  /websites:
+    get:
+      operationId: listWebsites
+      tags: [websites]
+      summary: List all websites
+      responses:
+        "200":
+          description: List of websites
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Website"
+    post:
+      operationId: createWebsite
+      tags: [websites]
+      summary: Add a website
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WebsiteInput"
+      responses:
+        "201":
+          description: Created website
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Website"
+        "400":
+          description: Validation error
+
+  /websites/{id}:
+    delete:
+      operationId: deleteWebsite
+      tags: [websites]
+      summary: Delete a website
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+
+  /stats:
+    get:
+      operationId: getStats
+      tags: [stats]
+      summary: Get summary statistics
+      responses:
+        "200":
+          description: Summary stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Stats"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +330,165 @@ components:
       required:
         - status
 
+    Genre:
+      type: object
+      required: [id, name, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+
+    GenreInput:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+          minLength: 1
+
+    GenreUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+
+    GenreUsage:
+      type: object
+      required: [id, name, comicCount]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        comicCount:
+          type: integer
+
+    DeleteGenreResult:
+      type: object
+      required: [affectedComics]
+      properties:
+        affectedComics:
+          type: integer
+
+    Comic:
+      type: object
+      required: [id, name, index, isRead, isCompleted, createdAt, images, genres]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        index:
+          type: integer
+        isRead:
+          type: boolean
+        isCompleted:
+          type: boolean
+        coverImagePath:
+          type: ["string", "null"]
+        image1Path:
+          type: ["string", "null"]
+        image2Path:
+          type: ["string", "null"]
+        image3Path:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+        genres:
+          type: array
+          items:
+            $ref: "#/components/schemas/Genre"
+        images:
+          type: array
+          items:
+            type: string
+
+    ComicInput:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+          minLength: 1
+        isRead:
+          type: boolean
+        isCompleted:
+          type: boolean
+        image1Path:
+          type: string
+        image2Path:
+          type: string
+        image3Path:
+          type: string
+        genreIds:
+          type: array
+          items:
+            type: integer
+
+    ComicUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+        isRead:
+          type: boolean
+        isCompleted:
+          type: boolean
+        image1Path:
+          type: ["string", "null"]
+        image2Path:
+          type: ["string", "null"]
+        image3Path:
+          type: ["string", "null"]
+        genreIds:
+          type: array
+          items:
+            type: integer
+
+    Website:
+      type: object
+      required: [id, name, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+
+    WebsiteInput:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+          minLength: 1
+
+    Stats:
+      type: object
+      required: [totalComics, totalWebsites, readCount, unreadCount, completedCount, ongoingCount, genreBreakdown]
+      properties:
+        totalComics:
+          type: integer
+        totalWebsites:
+          type: integer
+        readCount:
+          type: integer
+        unreadCount:
+          type: integer
+        completedCount:
+          type: integer
+        ongoingCount:
+          type: integer
+        genreBreakdown:
+          type: array
+          items:
+            $ref: "#/components/schemas/GenreUsage"
