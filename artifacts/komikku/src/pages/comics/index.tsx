@@ -39,11 +39,16 @@ function ImageOrPlaceholder({ path, alt }: { path: string | null | undefined; al
   );
 }
 
+type ReadFilter = "read" | "unread" | null;
+type CompletedFilter = "completed" | "ongoing" | null;
+
 export default function ComicsList() {
   const [search, setSearch] = useState("");
   const [showFilter, setShowFilter] = useState(false);
   const [activeSorts, setActiveSorts] = useState<SortKey[]>([]);
   const [genreFilter, setGenreFilter] = useState<number[]>([]);
+  const [readFilter, setReadFilter] = useState<ReadFilter>(null);
+  const [completedFilter, setCompletedFilter] = useState<CompletedFilter>(null);
 
   const primarySort = activeSorts[0];
 
@@ -51,8 +56,19 @@ export default function ComicsList() {
     {
       search: search || undefined,
       sortBy: primarySort,
+      readStatus: readFilter ?? undefined,
+      completedStatus: completedFilter ?? undefined,
     },
-    { query: { queryKey: getListComicsQueryKey({ search: search || undefined, sortBy: primarySort }) } }
+    {
+      query: {
+        queryKey: getListComicsQueryKey({
+          search: search || undefined,
+          sortBy: primarySort,
+          readStatus: readFilter ?? undefined,
+          completedStatus: completedFilter ?? undefined,
+        }),
+      },
+    }
   );
 
   const { data: genres = [] } = useListGenres();
@@ -64,6 +80,9 @@ export default function ComicsList() {
     );
   }, [comics, genreFilter]);
 
+  const activeFilterCount =
+    activeSorts.length + genreFilter.length + (readFilter ? 1 : 0) + (completedFilter ? 1 : 0);
+
   const toggleSort = (key: SortKey) => {
     setActiveSorts((prev) =>
       prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]
@@ -72,6 +91,14 @@ export default function ComicsList() {
 
   const toggleGenreFilter = (id: number) => {
     setGenreFilter((prev) => prev.includes(id) ? prev.filter((g) => g !== id) : [...prev, id]);
+  };
+
+  const cycleReadFilter = (value: ReadFilter) => {
+    setReadFilter((prev) => prev === value ? null : value);
+  };
+
+  const cycleCompletedFilter = (value: CompletedFilter) => {
+    setCompletedFilter((prev) => prev === value ? null : value);
   };
 
   return (
@@ -109,13 +136,13 @@ export default function ComicsList() {
             <button
               data-testid="button-filter"
               onClick={() => setShowFilter((v) => !v)}
-              className={`glass-button px-4 py-2 rounded-xl flex items-center gap-2 text-sm font-medium ${activeSorts.length > 0 || genreFilter.length > 0 ? "border-cyan-400/60 text-cyan-200" : ""}`}
+              className={`glass-button px-4 py-2 rounded-xl flex items-center gap-2 text-sm font-medium ${activeFilterCount > 0 ? "border-cyan-400/60 text-cyan-200" : ""}`}
             >
               <SlidersHorizontal size={16} />
               Filter
-              {(activeSorts.length > 0 || genreFilter.length > 0) && (
+              {activeFilterCount > 0 && (
                 <span className="ml-1 bg-cyan-400/30 text-cyan-200 rounded-full px-1.5 py-0 text-xs">
-                  {activeSorts.length + genreFilter.length}
+                  {activeFilterCount}
                 </span>
               )}
             </button>
@@ -128,7 +155,8 @@ export default function ComicsList() {
                   exit={{ opacity: 0, y: -8 }}
                   className="absolute top-full right-0 mt-2 w-64 glass-panel rounded-2xl p-4 z-20"
                 >
-                  <div className="mb-3">
+                  {/* Sort */}
+                  <div className="mb-4">
                     <p className="text-xs font-semibold text-cyan-300/70 uppercase tracking-wider mb-2">Sort By</p>
                     {SORT_OPTIONS.map((opt) => (
                       <button
@@ -143,8 +171,43 @@ export default function ComicsList() {
                     ))}
                   </div>
 
+                  {/* Read Status */}
+                  <div className="mb-4">
+                    <p className="text-xs font-semibold text-cyan-300/70 uppercase tracking-wider mb-2">Read Status</p>
+                    <div className="flex gap-2">
+                      {(["read", "unread"] as const).map((val) => (
+                        <button
+                          key={val}
+                          onClick={() => cycleReadFilter(val)}
+                          className={`flex-1 px-3 py-2 rounded-lg text-sm transition-colors flex items-center justify-center gap-1.5 ${readFilter === val ? "glass-pill active" : "glass-pill"}`}
+                        >
+                          {readFilter === val && <Check size={12} />}
+                          {val.charAt(0).toUpperCase() + val.slice(1)}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Completed Status */}
+                  <div className="mb-4">
+                    <p className="text-xs font-semibold text-cyan-300/70 uppercase tracking-wider mb-2">Completion</p>
+                    <div className="flex gap-2">
+                      {(["completed", "ongoing"] as const).map((val) => (
+                        <button
+                          key={val}
+                          onClick={() => cycleCompletedFilter(val)}
+                          className={`flex-1 px-3 py-2 rounded-lg text-sm transition-colors flex items-center justify-center gap-1.5 ${completedFilter === val ? "glass-pill active" : "glass-pill"}`}
+                        >
+                          {completedFilter === val && <Check size={12} />}
+                          {val.charAt(0).toUpperCase() + val.slice(1)}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Genre */}
                   {genres.length > 0 && (
-                    <div>
+                    <div className="mb-1">
                       <p className="text-xs font-semibold text-cyan-300/70 uppercase tracking-wider mb-2">Filter by Genre</p>
                       <div className="flex flex-wrap gap-2">
                         {genres.map((g) => (
@@ -160,9 +223,9 @@ export default function ComicsList() {
                     </div>
                   )}
 
-                  {(activeSorts.length > 0 || genreFilter.length > 0) && (
+                  {activeFilterCount > 0 && (
                     <button
-                      onClick={() => { setActiveSorts([]); setGenreFilter([]); }}
+                      onClick={() => { setActiveSorts([]); setGenreFilter([]); setReadFilter(null); setCompletedFilter(null); }}
                       className="mt-3 w-full text-xs text-red-300/70 hover:text-red-300 flex items-center gap-1 justify-center"
                     >
                       <X size={12} /> Clear all

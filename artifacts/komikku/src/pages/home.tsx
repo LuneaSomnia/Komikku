@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
-import { ChevronDown, Library, Plus, Globe } from "lucide-react";
+import { ChevronDown, Plus } from "lucide-react";
 import { PageTransition } from "@/components/layout/PageTransition";
 
 export default function Home() {
@@ -29,8 +29,8 @@ export default function Home() {
               onClick={() => toggleTab('comics')}
               className="w-full glass-card p-6 rounded-2xl flex flex-col items-center justify-center gap-4 transition-all duration-300 hover:scale-[1.02] cursor-pointer"
             >
-              <div className="p-4 rounded-full bg-cyan-500/20 text-cyan-300">
-                <Library size={32} />
+              <div className="p-4 rounded-full bg-cyan-500/20 flex items-center justify-center">
+                <span className="text-4xl leading-none" role="img" aria-label="Comics">🪶</span>
               </div>
               <div className="text-xl font-medium tracking-wide">Comics</div>
               <ChevronDown
@@ -75,8 +75,8 @@ export default function Home() {
               onClick={() => toggleTab('websites')}
               className="w-full glass-card p-6 rounded-2xl flex flex-col items-center justify-center gap-4 transition-all duration-300 hover:scale-[1.02] cursor-pointer"
             >
-              <div className="p-4 rounded-full bg-violet-500/20 text-violet-300">
-                <Globe size={32} />
+              <div className="p-4 rounded-full bg-violet-500/20 flex items-center justify-center">
+                <span className="text-4xl leading-none" role="img" aria-label="Websites">🎠</span>
               </div>
               <div className="text-xl font-medium tracking-wide">Websites</div>
               <ChevronDown
