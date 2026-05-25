@@ -32,7 +32,8 @@ import type {
   ListComicsParams,
   Stats,
   Website,
-  WebsiteInput
+  WebsiteInput,
+  WebsiteUpdate
 } from './api.schemas';
 
 import { customFetch } from '../custom-fetch';
@@ -1012,6 +1013,78 @@ export const useCreateWebsite = <TError = ErrorType<void>,
         TContext
       > => {
       return useMutation(getCreateWebsiteMutationOptions(options));
+    }
+
+export const getUpdateWebsiteUrl = (id: number,) => {
+
+
+
+
+  return `/api/websites/${id}`
+}
+
+/**
+ * @summary Update a website
+ */
+export const updateWebsite = async (id: number,
+    websiteUpdate: WebsiteUpdate, options?: RequestInit): Promise<Website> => {
+
+  return customFetch<Website>(getUpdateWebsiteUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      websiteUpdate,)
+  }
+);}
+
+
+
+
+export const getUpdateWebsiteMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateWebsite>>, TError,{id: number;data: BodyType<WebsiteUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateWebsite>>, TError,{id: number;data: BodyType<WebsiteUpdate>}, TContext> => {
+
+const mutationKey = ['updateWebsite'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateWebsite>>, {id: number;data: BodyType<WebsiteUpdate>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  updateWebsite(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateWebsiteMutationResult = NonNullable<Awaited<ReturnType<typeof updateWebsite>>>
+    export type UpdateWebsiteMutationBody = BodyType<WebsiteUpdate>
+    export type UpdateWebsiteMutationError = ErrorType<void>
+
+    /**
+ * @summary Update a website
+ */
+export const useUpdateWebsite = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateWebsite>>, TError,{id: number;data: BodyType<WebsiteUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof updateWebsite>>,
+        TError,
+        {id: number;data: BodyType<WebsiteUpdate>},
+        TContext
+      > => {
+      return useMutation(getUpdateWebsiteMutationOptions(options));
     }
 
 export const getDeleteWebsiteUrl = (id: number,) => {

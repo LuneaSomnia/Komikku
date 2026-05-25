@@ -84,7 +84,7 @@ export default function ComicsList() {
               <ArrowLeft size={20} />
             </button>
           </Link>
-          <h1 className="text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-cyan-300">
+          <h1 className="text-2xl md:text-3xl font-bold neon-title">
             Comics Library
           </h1>
         </div>

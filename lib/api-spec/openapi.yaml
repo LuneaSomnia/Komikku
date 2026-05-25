@@ -291,6 +291,31 @@ paths:
           description: Validation error
 
   /websites/{id}:
+    patch:
+      operationId: updateWebsite
+      tags: [websites]
+      summary: Update a website
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WebsiteUpdate"
+      responses:
+        "200":
+          description: Updated website
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Website"
+        "404":
+          description: Not found
     delete:
       operationId: deleteWebsite
       tags: [websites]
@@ -467,6 +492,13 @@ components:
     WebsiteInput:
       type: object
       required: [name]
+      properties:
+        name:
+          type: string
+          minLength: 1
+
+    WebsiteUpdate:
+      type: object
       properties:
         name:
           type: string

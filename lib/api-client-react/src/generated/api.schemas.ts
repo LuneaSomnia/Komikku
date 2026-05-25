@@ -90,6 +90,11 @@ export interface WebsiteInput {
   name: string;
 }
 
+export interface WebsiteUpdate {
+  /** @minLength 1 */
+  name?: string;
+}
+
 export interface Stats {
   totalComics: number;
   totalWebsites: number;

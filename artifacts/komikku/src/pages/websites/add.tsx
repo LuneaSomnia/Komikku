@@ -40,7 +40,7 @@ export default function WebsiteAdd() {
               <ArrowLeft size={20} />
             </button>
           </Link>
-          <h1 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-violet-300">
+          <h1 className="text-2xl font-bold neon-title">
             Add Website
           </h1>
         </div>

@@ -104,6 +104,12 @@
   }
 }
 
+@keyframes neon-title-glow {
+  0%   { text-shadow: 0 0 8px rgba(0,212,255,0.9), 0 0 20px rgba(0,212,255,0.5), 0 0 40px rgba(0,212,255,0.2), 0 1px 6px rgba(0,0,0,0.95); }
+  50%  { text-shadow: 0 0 14px rgba(0,212,255,1), 0 0 32px rgba(0,212,255,0.7), 0 0 60px rgba(80,200,255,0.35), 0 1px 6px rgba(0,0,0,0.95); }
+  100% { text-shadow: 0 0 8px rgba(0,212,255,0.9), 0 0 20px rgba(0,212,255,0.5), 0 0 40px rgba(0,212,255,0.2), 0 1px 6px rgba(0,0,0,0.95); }
+}
+
 @keyframes neon-pulse {
   0%   { box-shadow: 0 0 4px rgba(0, 212, 255, 0.35), 0 0 10px rgba(0, 212, 255, 0.18); }
   50%  { box-shadow: 0 0 10px rgba(0, 212, 255, 0.65), 0 0 24px rgba(0, 212, 255, 0.32), 0 0 40px rgba(0, 212, 255, 0.12); }
@@ -117,6 +123,11 @@
 }
 
 @layer utilities {
+  .neon-title {
+    color: #00d4ff;
+    animation: neon-title-glow 3s ease-in-out infinite;
+  }
+
   .glass-panel {
     background: transparent;
     backdrop-filter: none;

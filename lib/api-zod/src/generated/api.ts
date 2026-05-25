@@ -233,6 +233,27 @@ export const CreateWebsiteBody = zod.object({
 
 
 /**
+ * @summary Update a website
+ */
+export const UpdateWebsiteParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+
+
+
+export const UpdateWebsiteBody = zod.object({
+  "name": zod.string().min(1).optional()
+})
+
+export const UpdateWebsiteResponse = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "createdAt": zod.coerce.date()
+})
+
+
+/**
  * @summary Delete a website
  */
 export const DeleteWebsiteParams = zod.object({

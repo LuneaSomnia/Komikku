@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, BookOpen, CheckCircle2, Circle, Tag } from "lucide-react";
+import { ArrowLeft, BookOpen, CheckCircle2, Circle, Tag, Pencil } from "lucide-react";
 import { useGetComic, getGetComicQueryKey } from "@workspace/api-client-react";
 import { PageTransition } from "@/components/layout/PageTransition";
 
@@ -103,7 +103,12 @@ export default function ComicDetail({ params }: Props) {
               <ArrowLeft size={20} />
             </button>
           </Link>
-          <span className="text-white/40 font-mono text-sm">#{comic.index}</span>
+          <span className="text-white/40 font-mono text-sm flex-1">#{comic.index}</span>
+          <Link href={`/comics/${comic.id}/edit`}>
+            <button className="glass-button px-4 py-2 rounded-xl flex items-center gap-2 text-sm" data-testid="button-edit-comic">
+              <Pencil size={15} /> Edit
+            </button>
+          </Link>
         </div>
 
         <div className="glass-panel rounded-[24px] overflow-hidden">

@@ -15,7 +15,7 @@ export default function Home() {
     <PageTransition className="flex items-center justify-center min-h-screen">
       <div className="glass-panel p-8 md:p-12 rounded-[24px] max-w-2xl w-full mx-auto flex flex-col items-center">
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-4 text-transparent bg-clip-text bg-gradient-to-br from-white via-cyan-100 to-blue-300">
+          <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-4 neon-title">
             Komikku
           </h1>
           <p className="text-blue-100/70 text-lg">Your sanctuary for stories</p>

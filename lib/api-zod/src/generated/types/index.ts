@@ -22,3 +22,4 @@ export * from './listComicsSortBy';
 export * from './stats';
 export * from './website';
 export * from './websiteInput';
+export * from './websiteUpdate';

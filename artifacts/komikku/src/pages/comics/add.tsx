@@ -202,7 +202,7 @@ export default function ComicAdd() {
               <ArrowLeft size={20} />
             </button>
           </Link>
-          <h1 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-cyan-300">
+          <h1 className="text-2xl font-bold neon-title">
             Add Comic
           </h1>
         </div>
@@ -304,14 +304,16 @@ export default function ComicAdd() {
                     >
                       {selectedGenres.includes(genre.id) && <Check size={12} />}
                       {genre.name}
-                      <button
-                        type="button"
+                      <span
+                        role="button"
+                        tabIndex={0}
                         onClick={(e) => { e.stopPropagation(); startEditGenre(genre.id, genre.name); }}
-                        className="ml-1 opacity-0 group-hover:opacity-60 hover:!opacity-100 transition-opacity text-cyan-300"
+                        onKeyDown={(e) => { if (e.key === "Enter") { e.stopPropagation(); startEditGenre(genre.id, genre.name); } }}
+                        className="ml-1 opacity-0 group-hover:opacity-60 hover:!opacity-100 transition-opacity text-cyan-300 cursor-pointer"
                         data-testid={`button-edit-genre-${genre.id}`}
                       >
                         <Edit2 size={10} />
-                      </button>
+                      </span>
                     </button>
                   )}
 

@@ -11,6 +11,7 @@ import Home from "./pages/home";
 import ComicsList from "./pages/comics/index";
 import ComicDetail from "./pages/comics/detail";
 import ComicAdd from "./pages/comics/add";
+import ComicEdit from "./pages/comics/edit";
 import WebsitesList from "./pages/websites/index";
 import WebsiteAdd from "./pages/websites/add";
 
@@ -29,6 +30,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/comics" component={ComicsList} />
       <Route path="/comics/add" component={ComicAdd} />
+      <Route path="/comics/:id/edit" component={ComicEdit} />
       <Route path="/comics/:id" component={ComicDetail} />
       <Route path="/websites" component={WebsitesList} />
       <Route path="/websites/add" component={WebsiteAdd} />
