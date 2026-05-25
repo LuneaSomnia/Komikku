@@ -52,7 +52,7 @@ export default function Home() {
                     data-testid="link-view-comics"
                     className="w-full flex items-center gap-3 p-3 rounded-lg hover:bg-white/10 transition-colors text-white"
                   >
-                    <Library size={18} className="text-cyan-400" />
+                    <span className="text-base leading-none" role="img" aria-label="Comics">🪶</span>
                     <span>View Library</span>
                   </Link>
                   <Link
@@ -98,7 +98,7 @@ export default function Home() {
                     data-testid="link-view-websites"
                     className="w-full flex items-center gap-3 p-3 rounded-lg hover:bg-white/10 transition-colors text-white"
                   >
-                    <Globe size={18} className="text-violet-400" />
+                    <span className="text-base leading-none" role="img" aria-label="Websites">🎠</span>
                     <span>View Library</span>
                   </Link>
                   <Link
