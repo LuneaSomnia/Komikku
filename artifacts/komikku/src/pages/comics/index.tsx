@@ -12,8 +12,6 @@ import { PageTransition } from "@/components/layout/PageTransition";
 const SORT_OPTIONS = [
   { key: "alphabetical", label: "Alphabetically" },
   { key: "genre", label: "By Genre" },
-  { key: "readStatus", label: "By Read Status" },
-  { key: "completedStatus", label: "By Completed Status" },
   { key: "recentlyAdded", label: "Most Recently Added" },
 ] as const;
 
